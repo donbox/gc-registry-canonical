@@ -1,0 +1,64 @@
+# Canonical Gas City pack registry — proxy / pre-release.
+#
+# This file is the registry index. Each [[packs]] entry tells the
+# Gas City package manager (gc import) about a known pack: its name,
+# its git URL, the latest version, and a short description.
+#
+# The format is documented in gastownhall/gascity#447 (gc registry).
+#
+# To add or update a pack, file a pull request against this repo
+# editing this file. Reviewers merge after checking that the URL
+# is reachable, the pack has at least one semver tag, and the
+# description isn't actively misleading.
+#
+# This is a proxy for the eventual gastownhall/gc-registry-canonical
+# while the design and tooling are settling out. Owned by @donbox
+# during the v1 design and pilot phase.
+
+schema = 1
+name = "canonical"
+description = "Canonical Gas City pack registry (proxy)"
+updated = "2026-04-08T00:00:00Z"
+
+# ─── Package management infrastructure ─────────────────────────────
+
+[[packs]]
+name = "import"
+url = "https://github.com/donbox/gc-import"
+latest = "0.2.0"
+description = "URL-based package manager for Gas City packs (gc import add/remove/install/upgrade/list, plus implicit-imports splice)"
+tags = ["infrastructure", "package-manager"]
+maintainer = "donbox"
+homepage = "https://github.com/donbox/gc-import"
+
+[[packs]]
+name = "registry"
+url = "https://github.com/donbox/gc-registry"
+latest = "0.0.1"
+description = "Local pack store + discovery surface for gc import (design only — implementation in progress)"
+tags = ["infrastructure", "registry"]
+maintainer = "donbox"
+homepage = "https://github.com/donbox/gc-registry"
+
+# ─── Test packs (gc-test-tap monorepo) ─────────────────────────────
+# Two minimal packs in a single git repo, used for exercising the
+# package manager's monorepo subpath support and as smoke-test
+# fixtures for tests on the gascity side.
+
+[[packs]]
+name = "foo"
+url = "https://github.com/donbox/gc-test-tap/foo"
+latest = "1.4.0"
+description = "Test pack foo — a minimal pack in the gc-test-tap monorepo, used for exercising gc import"
+tags = ["test", "fixture"]
+maintainer = "donbox"
+homepage = "https://github.com/donbox/gc-test-tap"
+
+[[packs]]
+name = "bar"
+url = "https://github.com/donbox/gc-test-tap/bar"
+latest = "2.0.1"
+description = "Test pack bar — a second minimal pack in gc-test-tap, paired with foo for cross-pack testing"
+tags = ["test", "fixture"]
+maintainer = "donbox"
+homepage = "https://github.com/donbox/gc-test-tap"
